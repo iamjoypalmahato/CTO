@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "page": 1,
+    "next_page": 2
+  },
+  "jobs": [
+    {
+      "id": 101,
+      "slug": "senior-solidity-engineer",
+      "title": "Senior Solidity Engineer",
+      "company": {"name": "ChainSafe"},
+      "url": "https://cryptojobslist.com/jobs/senior-solidity-engineer",
+      "location": "Remote / Europe",
+      "is_remote": true,
+      "language": "en",
+      "salary_text": "$120k - $160k USD",
+      "tags": ["Solidity", "Ethereum"],
+      "skills": ["Solidity", "Smart Contracts"],
+      "benefits": ["Health Insurance", "401k"],
+      "description_html": "<p>Lead smart contract development.</p><ul><li>Build DeFi protocols</li><li>Review Solidity code</li></ul>",
+      "employment_type": "Full-time",
+      "work_type": "Remote",
+      "posted_at": "2025-10-01T12:00:00Z"
+    },
+    {
+      "id": 102,
+      "slug": "marketing-manager",
+      "title": "Marketing Manager",
+      "company": {"name": "CryptoCo"},
+      "url": "https://cryptojobslist.com/jobs/marketing-manager",
+      "location": "New York, United States",
+      "is_remote": false,
+      "language": "es",
+      "salary_text": "$80k – $90k",
+      "description_html": "<p>Rol en español.</p>",
+      "employment_type": "Full-time",
+      "work_type": "Onsite",
+      "posted_at": "2025-09-28"
+    }
+  ]
+}

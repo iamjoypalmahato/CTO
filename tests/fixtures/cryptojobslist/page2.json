@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "page": 2,
+    "next_page": null
+  },
+  "jobs": [
+    {
+      "id": 103,
+      "slug": "defi-product-manager",
+      "title": "Product Manager (DeFi)",
+      "company": {"name": "DeFi Labs"},
+      "url": "https://cryptojobslist.com/jobs/defi-product-manager",
+      "location": "Toronto, Canada",
+      "language": "en",
+      "salary_min": 90000,
+      "salary_max": 110000,
+      "salary_currency": "CAD",
+      "tags": "Product,DeFi",
+      "benefits": "Health Insurance, Paid Time Off",
+      "description_html": "<p>Drive product strategy.</p><p>Responsibilities</p><ul><li>Define product roadmap</li></ul>",
+      "employment_type": "Contract",
+      "work_type": "Hybrid",
+      "posted_at": "2025-09-20"
+    }
+  ]
+}
