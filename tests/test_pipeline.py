@@ -3,10 +3,30 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Iterable, List, Optional
 
+from listing_normalization.models import Listing, Location, RoleSummary
 from scraper.adapters import BaseAdapter
 from scraper.http_client import HTTPClient
-from scraper.models import Listing
 from scraper.pipeline import PipelineResult, ScrapingPipeline
+
+
+def make_listing(
+    *,
+    listing_id: str,
+    title: str,
+    company_name: str,
+    description: str,
+    job_url: str,
+    location_raw: str = "Remote",
+) -> Listing:
+    return Listing(
+        listing_id=listing_id,
+        title=title,
+        company_name=company_name,
+        description=description,
+        role_summary=RoleSummary(normalized_title=title),
+        location=Location(raw=location_raw),
+        job_url=job_url,
+    )
 
 
 @dataclass
@@ -37,33 +57,33 @@ class MockAdapter(BaseAdapter):
 
 
 def test_pipeline_collects_listings_and_deduplicates():
-    listing_one = Listing(
+    listing_one = make_listing(
+        listing_id="job-1",
         title="Software Engineer",
-        company="Acme",
-        location="Remote",
+        company_name="Acme",
         description="Build backend services in Python.",
-        url="https://example.com/jobs/1",
+        job_url="https://example.com/jobs/1",
     )
-    listing_two = Listing(
+    listing_two = make_listing(
+        listing_id="job-2",
         title="Data Scientist",
-        company="Acme",
-        location="Remote",
+        company_name="Acme",
         description="Analyze data and build predictive models.",
-        url="https://example.com/jobs/2",
+        job_url="https://example.com/jobs/2",
     )
-    duplicate_listing = Listing(
+    duplicate_listing = make_listing(
+        listing_id="job-3",
         title="Software Engineer",
-        company="Acme",
-        location="Remote",
+        company_name="Acme",
         description="Build backend services in Python.",
-        url="https://example.com/jobs/3",
+        job_url="https://example.com/jobs/3",
     )
-    listing_three = Listing(
+    listing_three = make_listing(
+        listing_id="job-4",
         title="DevOps Engineer",
-        company="Acme",
-        location="Remote",
+        company_name="Acme",
         description="Manage CI/CD pipelines and infrastructure.",
-        url="https://example.com/jobs/4",
+        job_url="https://example.com/jobs/4",
     )
 
     pages = [
@@ -84,27 +104,27 @@ def test_pipeline_collects_listings_and_deduplicates():
 
     result = pipeline.run()
     assert isinstance(result, PipelineResult)
-    assert [listing.url for listing in result.listings] == [
-        "https://example.com/jobs/1",
-        "https://example.com/jobs/2",
-        "https://example.com/jobs/4",
+    assert [listing.listing_id for listing in result.listings] == [
+        "job-1",
+        "job-2",
+        "job-4",
     ]
 
 
 def test_pipeline_respects_max_pages():
-    listing_one = Listing(
+    listing_one = make_listing(
+        listing_id="job-10",
         title="Site Reliability Engineer",
-        company="Beta",
-        location="Remote",
+        company_name="Beta",
         description="Ensure system reliability and scalability.",
-        url="https://example.com/jobs/10",
+        job_url="https://example.com/jobs/10",
     )
-    listing_two = Listing(
+    listing_two = make_listing(
+        listing_id="job-11",
         title="Product Manager",
-        company="Beta",
-        location="Remote",
+        company_name="Beta",
         description="Define product requirements and roadmap.",
-        url="https://example.com/jobs/11",
+        job_url="https://example.com/jobs/11",
     )
 
     pages = [
@@ -124,4 +144,4 @@ def test_pipeline_respects_max_pages():
     pipeline = ScrapingPipeline(adapter=adapter)
 
     result = pipeline.run(max_pages=1)
-    assert [listing.url for listing in result.listings] == ["https://example.com/jobs/10"]
+    assert [listing.listing_id for listing in result.listings] == ["job-10"]

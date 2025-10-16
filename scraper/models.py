@@ -1,26 +1,5 @@
-from __future__ import annotations
+"""Re-export normalized listing models for scraper consumers."""
 
-from dataclasses import dataclass, field
-from datetime import datetime
-from typing import Any, Dict, Optional
+from listing_normalization.models import Compensation, Listing, Location, RoleSummary
 
-
-@dataclass(slots=True)
-class Listing:
-    """Structured representation of a scraped job listing."""
-
-    title: str
-    company: str
-    location: str
-    description: str
-    url: Optional[str] = None
-    id: Optional[str] = None
-    posted_at: Optional[datetime] = None
-    metadata: Dict[str, Any] = field(default_factory=dict)
-
-    def key_fields(self) -> str:
-        """Return canonical string of key fields for deduplication."""
-
-        parts = [self.company, self.title, self.location, self.description]
-        normalized = " ".join(part.strip() for part in parts if part)
-        return " ".join(normalized.split()).lower()
+__all__ = ["Listing", "RoleSummary", "Location", "Compensation"]

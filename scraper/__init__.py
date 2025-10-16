@@ -1,5 +1,6 @@
 """Scraping infrastructure package."""
 
+from .adapters import CryptoJobsListAdapter
 from .models import Listing
 from .http_client import HTTPClient
 from .deduplication import ListingDeduplicator
@@ -11,4 +12,5 @@ __all__ = [
     "ListingDeduplicator",
     "PipelineResult",
     "ScrapingPipeline",
+    "CryptoJobsListAdapter",
 ]

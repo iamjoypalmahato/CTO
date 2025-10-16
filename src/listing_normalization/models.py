@@ -153,6 +153,7 @@ class Listing(TimestampedModel):
     remote: Optional[bool] = None
     posted_at: Optional[datetime] = None
     source: Optional[str] = None
+    job_url: Optional[str] = None
 
     @validator("listing_id", "title", "company_name", "description")
     def required_text(cls, value: str) -> str:
@@ -167,6 +168,25 @@ class Listing(TimestampedModel):
         if isinstance(value, datetime):
             return value
         raise TypeError("posted_at must be a datetime instance")
+
+    @validator("job_url", pre=True)
+    def normalize_job_url(cls, value: Optional[str]) -> Optional[str]:
+        if value is None:
+            return None
+        if not isinstance(value, str):
+            raise TypeError("job_url must be a string")
+        return value.strip()
+
+    def key_fields(self) -> str:
+        parts = [
+            self.company_name,
+            self.role_summary.normalized_title if self.role_summary else "",
+            self.title,
+            self.location.raw if self.location else "",
+            self.description,
+        ]
+        normalized_parts = [" ".join(part.split()) for part in parts if part]
+        return " ".join(normalized_parts).lower()
 
     class Config:
         allow_mutation = False

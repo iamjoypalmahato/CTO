@@ -79,3 +79,17 @@ def test_role_summary_deduplicates_list_fields():
     assert summary.tags == ["product"]
     assert summary.benefits == ["health insurance"]
     assert summary.responsibilities == ["Own roadmap"]
+
+
+def test_listing_key_fields_normalizes_content():
+    listing = Listing(
+        listing_id="123",
+        title=" Senior Backend Engineer ",
+        company_name="  Blockchain Labs ",
+        description="Build decentralized infrastructure across teams.",
+        role_summary=RoleSummary(normalized_title="Backend Engineer"),
+    )
+    key = listing.key_fields()
+    assert "blockchain labs" in key
+    assert "backend engineer" in key
+    assert key == key.lower()
