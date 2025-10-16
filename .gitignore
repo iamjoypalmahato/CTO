@@ -9,4 +9,7 @@ dist/
 .cache/
 .env
 .env.*
+.venv
+.scratch/
+.snapshots/
 .DS_Store
